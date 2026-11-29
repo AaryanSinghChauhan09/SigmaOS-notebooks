@@ -6,6 +6,7 @@ license = "GPL-3.0-or-later"
 description = "SigmaOS component: notebooks"
 
 [dependencies]
+clap = { version = "4", features = ["derive"] }
 
 [[bin]]
 name = "sigmaos-notebooks"

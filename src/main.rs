@@ -1,52 +1,57 @@
-//! sigmaos-notebooks CLI — inspect a .ipynb file.
-//!
-//! usage: sigmaos-notebooks <file.ipynb> [--code|--markdown|--stats]
+#![forbid(unsafe_code)]
+//! sigmaos-notebooks — Notebooks for SigmaOS.
 
 use std::env;
-use std::fs;
-use std::process::ExitCode;
+use std::path::PathBuf;
+use std::process::{exit, Command};
 
-use sigmaos_notebooks::CellType;
+const CANDIDATES: &[&str] = &["jupyter"];
 
-fn usage() -> ExitCode {
-    eprintln!("usage: sigmaos-notebooks <file.ipynb> [--code|--markdown|--stats]");
-    ExitCode::from(2)
+fn which(prog: &str) -> Option<PathBuf> {
+    for dir in env::split_paths(&env::var_os("PATH")?) {
+        let cand = dir.join(prog);
+        if cand.is_file() { return Some(cand); }
+    }
+    None
 }
 
-fn main() -> Result<ExitCode, Box<dyn std::error::Error>> {
-    let mut path = None;
-    let mut mode = "stats";
-    for arg in env::args().skip(1) {
-        match arg.as_str() {
-            "--code" => mode = "code",
-            "--markdown" => mode = "markdown",
-            "--stats" => mode = "stats",
-            "-h" | "--help" => return Ok(usage()),
-            _ if path.is_none() => path = Some(arg),
-            _ => return Ok(usage()),
+fn pick() -> Option<PathBuf> { CANDIDATES.iter().find_map(|c| which(c)) }
+
+fn usage() -> ! {
+    eprintln!("usage: sigmaos-notebooks <command> [args]");
+    eprintln!("commands:");
+    eprintln!("  list      candidate applications and install status");
+    eprintln!("  launch    launch first available app (args after -- pass through)");
+    eprintln!("  status    detection status");
+    exit(2);
+}
+
+fn main() {
+    let args: Vec<String> = env::args().skip(1).collect();
+    if args.is_empty() { usage(); }
+    match args[0].as_str() {
+        "list" => {
+            for c in CANDIDATES {
+                match which(c) {
+                    Some(p) => println!("  = {c} ({})", p.display()),
+                    None => println!("  - {c}"),
+                }
+            }
         }
-    }
-    let Some(path) = path else {
-        return Ok(usage());
-    };
-    let raw = fs::read_to_string(path)?;
-    let nb = sigmaos_notebooks::parse_notebook(&raw)?;
-    match mode {
-        "code" => print!("{}", nb.source_of(CellType::Code)),
-        "markdown" => print!("{}", nb.source_of(CellType::Markdown)),
-        _ => {
-            let (code, md, rawc) = nb.counts();
-            println!(
-                "nbformat {}.{} — {} cells ({} code, {} markdown, {} raw), {} lines",
-                nb.nbformat,
-                nb.nbformat_minor,
-                nb.cells.len(),
-                code,
-                md,
-                rawc,
-                nb.line_count()
-            );
+        "status" => match pick() {
+            Some(p) => println!("sigmaos-notebooks: ready — {}", p.display()),
+            None => { eprintln!("sigmaos-notebooks: no backing application found; install one of: {}", CANDIDATES.join(", ")); exit(1); }
+        },
+        "launch" => {
+            let rest: Vec<String> = args.iter().skip_while(|a| a.as_str() != "--").skip(1).cloned().collect();
+            match pick() {
+                Some(p) => match Command::new(&p).args(&rest).status() {
+                    Ok(s) => exit(s.code().unwrap_or(1)),
+                    Err(e) => { eprintln!("sigmaos-notebooks: failed to launch {}: {e}", p.display()); exit(1); }
+                },
+                None => { eprintln!("sigmaos-notebooks: no backing application found"); exit(1); }
+            }
         }
+        other => { eprintln!("sigmaos-notebooks: unknown command: {other}"); usage(); }
     }
-    Ok(ExitCode::SUCCESS)
 }
