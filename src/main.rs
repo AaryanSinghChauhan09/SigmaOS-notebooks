@@ -38,8 +38,7 @@ fn usage() -> ! {
 }
 
 fn load_notebook(path: &str) -> Result<sigmaos_notebooks::Notebook, String> {
-    let text = fs::read_to_string(path)
-        .map_err(|e| format!("cannot read {path}: {e}"))?;
+    let text = fs::read_to_string(path).map_err(|e| format!("cannot read {path}: {e}"))?;
     parse_notebook(&text).map_err(|e| e.to_string())
 }
 
@@ -93,38 +92,41 @@ fn main() {
                 eprintln!("usage: sigmaos-notebooks {} <file.ipynb>", args[0]);
                 exit(2);
             }
-            let result = load_notebook(&args[1]).and_then(|nb| {
-                match args[0].as_str() {
-                    "info" => {
-                        let (code, md, raw) = nb.counts();
-                        println!("file: {}", args[1]);
-                        println!("nbformat: {}.{}", nb.nbformat, nb.nbformat_minor);
-                        println!("cells: {} total ({} code, {} markdown, {} raw)", nb.cells.len(), code, md, raw);
-                        println!("lines: {}", nb.line_count());
-                    }
-                    "cells" => {
-                        for (i, c) in nb.cells.iter().enumerate() {
-                            let kind = match c.cell_type {
-                                CellType::Code => "code",
-                                CellType::Markdown => "markdown",
-                                CellType::Raw => "raw",
-                            };
-                            println!(
-                                "[{}] {}  {} lines{}",
-                                i,
-                                kind,
-                                c.source.lines().count(),
-                                c.execution_count
-                                    .map(|n| format!("  exec={n}"))
-                                    .unwrap_or_default()
-                            );
-                        }
-                    }
-                    "code" => print!("{}", nb.code_source()),
-                    "markdown" => print!("{}", nb.source_of(CellType::Markdown)),
-                    _ => unreachable!(),
+            let result = load_notebook(&args[1]).map(|nb| match args[0].as_str() {
+                "info" => {
+                    let (code, md, raw) = nb.counts();
+                    println!("file: {}", args[1]);
+                    println!("nbformat: {}.{}", nb.nbformat, nb.nbformat_minor);
+                    println!(
+                        "cells: {} total ({} code, {} markdown, {} raw)",
+                        nb.cells.len(),
+                        code,
+                        md,
+                        raw
+                    );
+                    println!("lines: {}", nb.line_count());
                 }
-                Ok(())
+                "cells" => {
+                    for (i, c) in nb.cells.iter().enumerate() {
+                        let kind = match c.cell_type {
+                            CellType::Code => "code",
+                            CellType::Markdown => "markdown",
+                            CellType::Raw => "raw",
+                        };
+                        println!(
+                            "[{}] {}  {} lines{}",
+                            i,
+                            kind,
+                            c.source.lines().count(),
+                            c.execution_count
+                                .map(|n| format!("  exec={n}"))
+                                .unwrap_or_default()
+                        );
+                    }
+                }
+                "code" => print!("{}", nb.code_source()),
+                "markdown" => print!("{}", nb.source_of(CellType::Markdown)),
+                _ => unreachable!(),
             });
             if let Err(e) = result {
                 eprintln!("sigmaos-notebooks: {e}");
