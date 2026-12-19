@@ -1,6 +1,6 @@
 ---
 name: sigmaos-notebooks-maintenance
-description: Maintain SigmaOS-notebooks (sigmaos): Maintain SigmaOS-notebooks implementation, tests, security, and SigmaOS fleet parity.
+description: "Maintain SigmaOS-notebooks (sigmaos): Maintain SigmaOS-notebooks implementation, tests, security, and SigmaOS fleet parity."
 ---
 
 # SigmaOS-notebooks Maintenance & Parity Skill
