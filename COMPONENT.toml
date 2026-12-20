@@ -1,5 +1,6 @@
 [component]
 name = "notebooks"
+description = "sigmaos-notebooks — Notebooks for SigmaOS"
 id = "sigmaos-notebooks"
 kind = "component"
 license = "GPL-3.0-or-later"
