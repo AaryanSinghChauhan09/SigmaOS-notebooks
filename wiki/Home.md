@@ -1,6 +1,6 @@
 # SigmaOS-notebooks
 
-SigmaOS -notebooks component.
+sigmaos-notebooks — Notebooks for SigmaOS.
 
 ## Overview
 
