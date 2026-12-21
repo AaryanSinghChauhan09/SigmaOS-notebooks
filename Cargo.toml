@@ -3,7 +3,7 @@ name = "sigmaos-notebooks"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "sigmaos-notebooks â Notebooks for SigmaOS"
+description = "sigmaos-notebooks — Notebooks for SigmaOS"
 
 [dependencies]
 clap = { version = "4", features = ["derive"] }
