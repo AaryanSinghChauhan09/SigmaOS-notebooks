@@ -1,6 +1,6 @@
 # SigmaOS-notebooks Component Wiki
 
-SigmaOS SigmaOS-notebooks component
+sigmaos-notebooks — Notebooks for SigmaOS
 
 ## Overview
 
