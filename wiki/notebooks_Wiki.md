@@ -6,7 +6,7 @@ sigmaos-notebooks — Notebooks for SigmaOS
 
 SigmaOS-notebooks is a SigmaOS component. **Kind:** component · **Category:** sigmaos
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-notebooks`
 
 **Depends on:** (none)
 

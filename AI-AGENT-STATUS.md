@@ -12,7 +12,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Language:** rust · **Maturity:** implemented
 - **Tests:** no `tests/` dir · **CI workflows:** 2
 - **Last commit:** docs: replace placeholder wiki description with real component description (2026-12-21)
-- **Working tree:** clean
+- **Working tree:** 3 uncommitted change(s)
 
 ## Connection status
 
@@ -20,7 +20,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Unpushed commits:** 0
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
-- **Provides:** —
+- **Provides:** sigmaos-notebooks
 - **Depends on:** —
 
 ## What's next
