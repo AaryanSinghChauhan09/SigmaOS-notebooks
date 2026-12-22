@@ -3,7 +3,7 @@ name = "sigmaos-notebooks"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "sigmaos-notebooks — Notebooks for SigmaOS"
+description = "Jupyter notebook (.ipynb) handling — parses notebook JSON into structured cells; includes a Jupyter launcher"
 
 [dependencies]
 clap = { version = "4", features = ["derive"] }

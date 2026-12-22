@@ -1,10 +1,10 @@
 # SigmaOS-notebooks
 
-sigmaos-notebooks — Notebooks for SigmaOS.
+Jupyter notebook (.ipynb) handling — parses notebook JSON into structured cells; includes a Jupyter launcher.
 
 ## Overview
 
-`SigmaOS-notebooks` — sigmaos-notebooks — Notebooks for SigmaOS. It follows the fleet-wide
+`SigmaOS-notebooks` — Jupyter notebook (.ipynb) handling — parses notebook JSON into structured cells; includes a Jupyter launcher. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 

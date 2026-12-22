@@ -1,10 +1,10 @@
 # SigmaOS-notebooks Component Wiki
 
-sigmaos-notebooks — Notebooks for SigmaOS
+Jupyter notebook (.ipynb) handling — parses notebook JSON into structured cells; includes a Jupyter launcher
 
 ## Overview
 
-SigmaOS-notebooks is a SigmaOS component. **Kind:** component · **Category:** sigmaos
+Jupyter notebook (.ipynb) handling — parses notebook JSON into structured cells; includes a Jupyter launcher . **Kind:** component · **Category:** sigmaos
 
 **Provides:** `sigmaos-notebooks`
 

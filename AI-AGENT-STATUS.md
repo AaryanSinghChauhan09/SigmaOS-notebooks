@@ -7,12 +7,12 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-notebooks
-- **Description:** sigmaos-notebooks — Notebooks for SigmaOS
+- **Description:** Jupyter notebook (.ipynb) handling — parses notebook JSON into structured cells; includes a Jupyter launcher
 - **Implementation:** Rust — 2 source file(s), ~634 LOC + 1 shell script(s), ~79 LOC
 - **Language:** rust · **Maturity:** implemented
 - **Tests:** no `tests/` dir · **CI workflows:** 2
-- **Last commit:** docs: replace placeholder wiki description with real component description (2026-12-21)
-- **Working tree:** 3 uncommitted change(s)
+- **Last commit:** docs: sync component contract provides and agent status (2026-12-22)
+- **Working tree:** 6 uncommitted change(s)
 
 ## Connection status
 
