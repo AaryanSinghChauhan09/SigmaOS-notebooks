@@ -1,5 +1,5 @@
 [component]
-name = "notebooks"
+name = "SigmaOS-notebooks"
 description = "Jupyter notebook (.ipynb) handling — parses notebook JSON into structured cells; includes a Jupyter launcher"
 id = "sigmaos-notebooks"
 kind = "component"
