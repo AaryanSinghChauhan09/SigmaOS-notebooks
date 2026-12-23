@@ -15,4 +15,4 @@ provides = ["sigmaos-notebooks"]
 depends_on = []
 
 [maturity]
-status = "implemented"
+status = "Implemented"
